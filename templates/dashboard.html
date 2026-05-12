@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .dash-btn {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            border-radius: 20px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .dash-btn:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2>Dashboard</h2>
+
+        <p>Welcome, {{ user }}</p>
+
+    </div>
+
+    <div class="button-grid">
+
+        <a href="/expenses" class="dash-btn">💸 Expense Tracker</a>
+
+        <a href="/education" class="dash-btn">📚 Education</a>
+
+        <a href="/savings" class="dash-btn">💰 Savings</a>
+
+        <a href="/documents" class="dash-btn">📁 Documents</a>
+
+    </div>
+
+</body>
+
+</html>

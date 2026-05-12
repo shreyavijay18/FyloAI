@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Family Documents</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="dashboard-page">
+
+    <div class="navbar">
+
+        <h2>📁 Family Documents</h2>
+
+        <p>Upload and open your files</p>
+
+    </div>
+
+    <div class="expense-container">
+
+        <div class="expense-card">
+
+            <h3>📤 Upload Document</h3>
+
+            <input type="file" id="documentFile" class="expense-input">
+
+            <button class="main-btn" onclick="uploadDocument()">
+                Upload
+            </button>
+
+        </div>
+
+        <div class="expense-card">
+
+            <h3>🗂 Documents</h3>
+
+            <div id="documentsList">
+
+                <p style="text-align:center; opacity:0.7;">
+                    No documents uploaded yet
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function uploadDocument() {
+
+            const fileInput = document.getElementById("documentFile");
+
+            if (fileInput.files.length === 0) {
+                alert("Select a file first");
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const fileName = file.name;
+            const fileURL = URL.createObjectURL(file);
+
+            const list = document.getElementById("documentsList");
+
+            list.innerHTML = "";
+
+            list.innerHTML = `
+                <a href="${fileURL}" target="_blank" style="text-decoration:none;">
+                    <div class="goal-card">
+                        <h3>📄 ${fileName}</h3>
+                        <p>Click to open</p>
+                    </div>
+                </a>
+            `;
+
+            fileInput.value = "";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

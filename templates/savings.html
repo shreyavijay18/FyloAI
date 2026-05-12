@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Family Savings Goals</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="dashboard-page">
+
+    <div class="navbar">
+
+        <h2>💰 Family Savings Goals</h2>
+
+        <p>Create and track your savings goals</p>
+
+    </div>
+
+    <div class="expense-container">
+
+        <!-- CREATE GOAL -->
+        <div class="expense-card">
+
+            <h3>➕ Add Savings Goal</h3>
+
+            <input type="text" id="goalName" class="expense-input" placeholder="Goal name">
+
+            <input type="number" id="goalAmount" class="expense-input" placeholder="Target amount">
+
+            <input type="number" id="currentSavings" class="expense-input" placeholder="Current savings">
+
+            <button class="main-btn" onclick="addSavingsGoal()">
+                Add Goal
+            </button>
+
+        </div>
+
+        <!-- GOALS LIST -->
+        <div class="expense-card">
+
+            <h3>📊 Your Savings Goals</h3>
+
+            <div id="savingsGoals">
+
+                <p style="text-align:center; opacity:0.7;">
+                    No savings goals yet
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function addSavingsGoal() {
+
+            const name = document.getElementById("goalName").value;
+            const amount = document.getElementById("goalAmount").value;
+            const saved = document.getElementById("currentSavings").value;
+
+            if (name === "" || amount === "" || saved === "") {
+                alert("Fill all fields");
+                return;
+            }
+
+            const percent = Math.floor((saved / amount) * 100);
+
+            const box = document.getElementById("savingsGoals");
+
+            box.innerHTML = "";
+
+            box.innerHTML = `
+                <div class="goal-card">
+
+                    <h3>💡 ${name}</h3>
+
+                    <p>Goal: $${amount}</p>
+
+                    <progress value="${percent}" max="100"></progress>
+
+                    <p>${percent}% Completed</p>
+
+                </div>
+            `;
+
+            document.getElementById("goalName").value = "";
+            document.getElementById("goalAmount").value = "";
+            document.getElementById("currentSavings").value = "";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

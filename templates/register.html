@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Family Account</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>Create Family Account</h1>
+
+            <form action="/signup" method="POST">
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Family Username"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="parent_name"
+                    placeholder="Parent Name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="partner_name"
+                    placeholder="Partner Name (optional)"
+                >
+
+                <input
+                    type="number"
+                    id="childrenCount"
+                    placeholder="Number of Children"
+                    min="0"
+                >
+
+                <div id="childrenInputs"></div>
+
+                <button type="submit">
+                    CREATE FAMILY
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const countInput = document.getElementById("childrenCount");
+        const container = document.getElementById("childrenInputs");
+
+        countInput.onchange = function () {
+
+            container.innerHTML = "";
+
+            for (let i = 0; i < this.value; i++) {
+
+                container.innerHTML += `
+                    <input
+                        type="text"
+                        name="child${i + 1}"
+                        placeholder="Child ${i + 1} Name"
+                        required
+                    >
+                `;
+
+            }
+
+        };
+
+    </script>
+
+</body>
+
+</html>

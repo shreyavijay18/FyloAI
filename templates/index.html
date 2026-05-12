@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FyloAI</title>
+
+    <!-- GOOGLE FONT -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        /* =========================
+           BODY
+        ========================= */
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            font-family: Arial, sans-serif;
+
+            background-image:
+                url('/static/images/index.jpeg');
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+
+            height: 100vh;
+
+            overflow: hidden;
+
+        }
+
+
+
+        /* =========================
+           OVERLAY
+        ========================= */
+
+        .overlay {
+
+            width: 100%;
+
+            height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            background: rgba(255,255,255,0.05);
+
+        }
+
+
+
+        /* =========================
+           HERO CONTENT
+        ========================= */
+
+        .hero-content {
+
+            animation: fadeIn 2s ease;
+
+        }
+
+
+
+        /* =========================
+           BIG F INTRO
+        ========================= */
+
+        .big-f {
+
+            position: absolute;
+
+            top: 50%;
+
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            font-family: 'Orbitron', sans-serif;
+
+            font-size: 500px;
+
+            font-weight: 800;
+
+            color: rgba(0,0,0,0.12);
+
+            animation: bigFAnimation 2.5s ease forwards;
+
+            z-index: 1;
+
+        }
+
+
+
+        /* =========================
+           MAIN TITLE
+        ========================= */
+
+        .main-title {
+
+            position: relative;
+
+            z-index: 2;
+
+            font-family: 'Orbitron', sans-serif;
+
+            font-size: 90px;
+
+            font-weight: 800;
+
+            color: black;
+
+            letter-spacing: 6px;
+
+            margin-bottom: 15px;
+
+            opacity: 0;
+
+            animation: titleReveal 2s ease forwards;
+
+            animation-delay: 1.7s;
+
+        }
+
+
+
+        /* =========================
+           SUBTITLE
+        ========================= */
+
+        .subtitle {
+
+            position: relative;
+
+            z-index: 2;
+
+            color: black;
+
+            font-size: 28px;
+
+            margin-bottom: 45px;
+
+            opacity: 0;
+
+            animation: fadeUp 2s ease forwards;
+
+            animation-delay: 2.2s;
+
+        }
+
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .start-btn {
+
+            position: relative;
+
+            z-index: 2;
+
+            background: #1d3a6f;
+
+            color: white;
+
+            border: none;
+
+            padding: 18px 42px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,0.25);
+
+            opacity: 0;
+
+            animation: fadeUp 2s ease forwards;
+
+            animation-delay: 2.7s;
+
+        }
+
+
+
+        .start-btn:hover {
+
+            transform: scale(1.06);
+
+            background: #29539b;
+
+        }
+
+
+
+        /* =========================
+           CREDITS
+        ========================= */
+
+        .credits {
+
+            position: relative;
+
+            z-index: 2;
+
+            margin-top: 45px;
+
+            color: black;
+
+            font-size: 16px;
+
+            opacity: 0;
+
+            animation: fadeUp 2s ease forwards;
+
+            animation-delay: 3s;
+
+        }
+
+
+
+        /* =========================
+           BIG F ANIMATION
+        ========================= */
+
+        @keyframes bigFAnimation {
+
+            0% {
+
+                opacity: 0;
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(0.2);
+
+            }
+
+            50% {
+
+                opacity: 1;
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(1.2);
+
+            }
+
+            100% {
+
+                opacity: 0;
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(1.8);
+
+            }
+
+        }
+
+
+
+        /* =========================
+           TITLE REVEAL
+        ========================= */
+
+        @keyframes titleReveal {
+
+            0% {
+
+                opacity: 0;
+
+                transform: scale(0.7);
+
+            }
+
+            60% {
+
+                opacity: 1;
+
+                transform: scale(1.08);
+
+            }
+
+            100% {
+
+                opacity: 1;
+
+                transform: scale(1);
+
+            }
+
+        }
+
+
+
+        /* =========================
+           FADE IN
+        ========================= */
+
+        @keyframes fadeIn {
+
+            from {
+
+                opacity: 0;
+
+            }
+
+            to {
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+
+        /* =========================
+           FADE UP
+        ========================= */
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(20px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0px);
+
+            }
+
+        }
+
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .big-f {
+
+                font-size: 250px;
+
+            }
+
+            .main-title {
+
+                font-size: 52px;
+
+                letter-spacing: 3px;
+
+            }
+
+            .subtitle {
+
+                font-size: 18px;
+
+            }
+
+            .start-btn {
+
+                font-size: 16px;
+
+                padding: 15px 30px;
+
+            }
+
+            .credits {
+
+                font-size: 13px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BIG F -->
+
+    <div class="big-f">
+        F
+    </div>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="overlay">
+
+        <div class="hero-content">
+
+            <!-- TITLE -->
+
+            <h1 class="main-title">
+                FyloAI
+            </h1>
+
+            <!-- SUBTITLE -->
+
+            <p class="subtitle">
+                Your Family’s Financial Flow.
+            </p>
+
+            <!-- BUTTON -->
+
+            <a href="/login">
+
+                <button class="start-btn">
+                    🤍 GET STARTED 🤍
+                </button>
+
+            </a>
+
+            <!-- CREDITS -->
+
+            <div class="credits">
+
+                <p>
+                    Group Members:
+                    Shreya, Saira, Alphons, Amisha, Riddhi
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

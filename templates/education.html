@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Financial Education</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="dashboard-page">
+
+    <div class="navbar">
+
+        <h2>🤖 Financial Education</h2>
+
+        <p>Learn smart money habits with AI</p>
+
+    </div>
+
+    <div class="expense-container">
+
+        <!-- INTRO -->
+
+        <div class="expense-card">
+
+            <h3>Learning Finance</h3>
+
+            <p>
+                Improve money skills like budgeting,
+                saving, and avoiding scams using AI help.
+            </p>
+
+        </div>
+
+        <!-- TOPICS -->
+
+        <div class="expense-card">
+
+            <h3>Topics</h3>
+
+            <div class="topics-grid">
+
+                <div class="topic-card">
+                    <h4>Budgeting</h4>
+                    <p>Manage monthly spending.</p>
+                </div>
+
+                <div class="topic-card">
+                    <h4>Savings</h4>
+                    <p>Save money for the future.</p>
+                </div>
+
+                <div class="topic-card">
+                    <h4>Needs vs Wants</h4>
+                    <p>Spend smarter decisions.</p>
+                </div>
+
+                <div class="topic-card">
+                    <h4>Online Safety</h4>
+                    <p>Avoid scams and fraud.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- AI CHAT -->
+
+        <div class="expense-card">
+
+            <h3>Ask AI Teacher</h3>
+
+            <input
+                type="text"
+                id="userInput"
+                class="expense-input"
+                placeholder="Ask a question..."
+            >
+
+            <div class="button-group">
+
+                <button onclick="startListening()" class="main-btn">
+                    🎤 Speak
+                </button>
+
+                <button onclick="sendMessage()" class="main-btn">
+                    Ask AI
+                </button>
+
+            </div>
+
+            <div id="response">
+                <p>AI answers will appear here.</p>
+            </div>
+
+        </div>
+
+        <!-- QUICK HELP -->
+
+        <div class="expense-card">
+
+            <h3>Quick Help</h3>
+
+            <!-- SAVINGS -->
+
+            <button
+                class="main-btn"
+                onclick="showHelp('savings')"
+            >
+                💰 Savings
+            </button>
+
+            <div id="savingsBox" class="help-box"></div>
+
+            <!-- BUDGETING -->
+
+            <button
+                class="main-btn"
+                onclick="showHelp('budgeting')"
+            >
+                📊 Budgeting
+            </button>
+
+            <div id="budgetingBox" class="help-box"></div>
+
+            <!-- SCAMS -->
+
+            <button
+                class="main-btn"
+                onclick="showHelp('scams')"
+            >
+                🚨 Scams
+            </button>
+
+            <div id="scamsBox" class="help-box"></div>
+
+            <!-- FINANCE TIPS -->
+
+            <button
+                class="main-btn"
+                onclick="showHelp('tips')"
+            >
+                💡 Finance Tips
+            </button>
+
+            <div id="tipsBox" class="help-box"></div>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script>
+
+        function quickAsk(q) {
+            document.getElementById("userInput").value = q;
+            sendMessage();
+        }
+
+        function showHelp(topic) {
+
+            // CLEAR OLD TEXT
+
+            document.getElementById("savingsBox").innerHTML = "";
+            document.getElementById("budgetingBox").innerHTML = "";
+            document.getElementById("scamsBox").innerHTML = "";
+            document.getElementById("tipsBox").innerHTML = "";
+
+            // SAVINGS
+
+            if (topic === "savings") {
+
+                document.getElementById("savingsBox").innerHTML = `
+                    <div style="margin-top:15px; padding:15px; background:#f0f4ff; border-radius:15px;">
+
+                        <h3>💰 Savings</h3>
+
+                        <p>
+                        Savings means keeping money aside for future use instead of spending it immediately.
+                        </p>
+
+                        <h4>Benefits:</h4>
+
+                        <ul>
+                            <li>Helps during emergencies</li>
+                            <li>Useful for future goals like education or travel</li>
+                            <li>Reduces financial stress</li>
+                        </ul>
+
+                    </div>
+                `;
+            }
+
+            // BUDGETING
+
+            else if (topic === "budgeting") {
+
+                document.getElementById("budgetingBox").innerHTML = `
+                    <div style="margin-top:15px; padding:15px; background:#f0f4ff; border-radius:15px;">
+
+                        <h3>📊 Budgeting</h3>
+
+                        <p>
+                        Budgeting means planning how to spend and save your money wisely.
+                        </p>
+
+                        <h4>Benefits:</h4>
+
+                        <ul>
+                            <li>Prevents overspending</li>
+                            <li>Helps track expenses</li>
+                            <li>Makes saving easier</li>
+                        </ul>
+
+                    </div>
+                `;
+            }
+
+            // SCAMS
+
+            else if (topic === "scams") {
+
+                document.getElementById("scamsBox").innerHTML = `
+                    <div style="margin-top:15px; padding:15px; background:#f0f4ff; border-radius:15px;">
+
+                        <h3>🚨 Scams</h3>
+
+                        <p>
+                        Scams are tricks used by people to steal money or personal information.
+                        </p>
+
+                        <h4>Examples:</h4>
+
+                        <ul>
+                            <li>Fake calls asking for bank details</li>
+                            <li>Fraud websites</li>
+                            <li>Fake investment offers</li>
+                        </ul>
+
+                        <h4>How to stay safe:</h4>
+
+                        <ul>
+                            <li>Never share passwords or OTPs</li>
+                            <li>Check website authenticity</li>
+                            <li>Avoid suspicious links</li>
+                        </ul>
+
+                    </div>
+                `;
+            }
+
+            // FINANCE TIPS
+
+            else if (topic === "tips") {
+
+                document.getElementById("tipsBox").innerHTML = `
+                    <div style="margin-top:15px; padding:15px; background:#f0f4ff; border-radius:15px;">
+
+                        <h3>💡 Finance Tips</h3>
+
+                        <p>
+                        Finance tips are smart suggestions to manage money better.
+                        </p>
+
+                        <h4>Examples:</h4>
+
+                        <ul>
+                            <li>Save a small amount every month</li>
+                            <li>Avoid unnecessary shopping</li>
+                            <li>Track daily expenses</li>
+                            <li>Compare prices before buying</li>
+                        </ul>
+
+                        <h4>Benefits:</h4>
+
+                        <ul>
+                            <li>Better money control</li>
+                            <li>More savings</li>
+                            <li>Less financial stress</li>
+                        </ul>
+
+                    </div>
+                `;
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
