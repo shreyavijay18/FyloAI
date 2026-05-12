@@ -5,40 +5,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap');
 
 
+/* =========================
+   GLOBAL RESET (IMPORTANT FIX)
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 
 /* =========================
    BODY
 ========================= */
 
 body {
-
     margin: 0;
-
-    font-family:
-        Arial,
-        sans-serif,
-        "Apple Color Emoji",
-        "Segoe UI Emoji";
-
+    font-family: Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
     background-image:
-        linear-gradient(
-            rgba(255,255,255,0.08),
-            rgba(255,255,255,0.08)
-        ),
+        linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)),
         url('/static/images/index.jpeg');
-
     background-size: cover;
-
     background-position: center;
-
     background-repeat: no-repeat;
-
     min-height: 100vh;
-
     overflow-x: hidden;
-
 }
-
 
 
 /* =========================
@@ -46,23 +39,14 @@ body {
 ========================= */
 
 .overlay {
-
     width: 100%;
-
     min-height: 100vh;
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
     text-align: center;
-
     position: relative;
-
 }
-
 
 
 /* =========================
@@ -70,31 +54,18 @@ body {
 ========================= */
 
 .big-f {
-
     position: absolute;
-
     font-family: 'Orbitron', sans-serif;
-
     font-size: 700px;
-
     font-weight: 800;
-
-    color: black;
-
+    color: rgba(0,0,0,0.85);
     line-height: 1;
-
     z-index: 1;
-
     opacity: 0;
-
     transform: scale(0.2);
-
     animation: giantFPop 2.5s ease forwards;
-
     pointer-events: none;
-
 }
-
 
 
 /* =========================
@@ -102,17 +73,11 @@ body {
 ========================= */
 
 .hero-content {
-
     width: 80%;
-
     position: relative;
-
     z-index: 2;
-
     animation: fadeIn 2s ease;
-
 }
-
 
 
 /* =========================
@@ -120,32 +85,18 @@ body {
 ========================= */
 
 .netflix-title {
-
     font-family: 'Orbitron', sans-serif;
-
     font-size: 90px;
-
     line-height: 1.2;
-
     margin-bottom: 15px;
-
     color: black;
-
     letter-spacing: 6px;
-
     font-weight: 800;
-
     opacity: 0;
-
     transform: scale(0.7);
-
-    animation:
-        smoothPop 2s ease forwards;
-
+    animation: smoothPop 2s ease forwards;
     animation-delay: 1.8s;
-
 }
-
 
 
 /* =========================
@@ -153,24 +104,14 @@ body {
 ========================= */
 
 .subtitle {
-
     color: black;
-
     font-size: 30px;
-
     font-weight: 500;
-
     margin-bottom: 45px;
-
     opacity: 0;
-
-    animation:
-        fadeUp 2s ease forwards;
-
+    animation: fadeUp 2s ease forwards;
     animation-delay: 2.3s;
-
 }
-
 
 
 /* =========================
@@ -178,47 +119,25 @@ body {
 ========================= */
 
 .start-btn {
-
     background: #1d3a6f;
-
     color: white;
-
     border: none;
-
     padding: 20px 45px;
-
     font-size: 20px;
-
     font-weight: bold;
-
     border-radius: 60px;
-
     cursor: pointer;
-
     transition: 0.3s;
-
-    box-shadow:
-        0px 8px 20px rgba(0,0,0,0.3);
-
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
     opacity: 0;
-
-    animation:
-        fadeUp 2s ease forwards;
-
+    animation: fadeUp 2s ease forwards;
     animation-delay: 3s;
-
 }
-
-
 
 .start-btn:hover {
-
     background: #29539b;
-
     transform: scale(1.05);
-
 }
-
 
 
 /* =========================
@@ -226,22 +145,13 @@ body {
 ========================= */
 
 .credits {
-
     margin-top: 40px;
-
     font-size: 18px;
-
     color: black;
-
     opacity: 0;
-
-    animation:
-        fadeUp 2s ease forwards;
-
+    animation: fadeUp 2s ease forwards;
     animation-delay: 3.5s;
-
 }
-
 
 
 /* =========================
@@ -249,20 +159,12 @@ body {
 ========================= */
 
 .login-page {
-
     background-image:
-        linear-gradient(
-            rgba(10,15,35,0.55),
-            rgba(10,15,35,0.65)
-        ),
+        linear-gradient(rgba(10,15,35,0.55), rgba(10,15,35,0.65)),
         url('/static/images/login.jpeg');
-
     background-size: cover;
-
     background-position: center;
-
 }
-
 
 
 /* =========================
@@ -270,19 +172,12 @@ body {
 ========================= */
 
 .login-container {
-
     width: 100%;
-
     min-height: 100vh;
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
 }
-
 
 
 /* =========================
@@ -290,74 +185,45 @@ body {
 ========================= */
 
 .login-box {
-
     width: 400px;
-
     padding: 40px;
-
     text-align: center;
-
     border-radius: 25px;
-
     background: rgba(255,255,255,0.92);
-
-    box-shadow:
-        0px 10px 30px rgba(0,0,0,0.35);
-
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.35);
 }
 
 
+/* inputs */
 
 .login-box input {
-
-    width: 90%;
-
+    width: 100%;
     padding: 14px;
-
     margin-top: 15px;
-
     border-radius: 12px;
-
     border: 1px solid #ccc;
-
     font-size: 16px;
-
 }
 
 
+/* buttons */
 
 .login-box button {
-
     margin-top: 20px;
-
     padding: 14px 30px;
-
     border: none;
-
     border-radius: 40px;
-
     background: #1d3a6f;
-
     color: white;
-
     font-size: 16px;
-
     cursor: pointer;
-
     transition: 0.3s;
-
 }
-
-
 
 .login-box button:hover {
-
     background: #29539b;
-
     transform: scale(1.05);
-
 }
-
 
 
 /* =========================
@@ -365,13 +231,9 @@ body {
 ========================= */
 
 .rules {
-
     margin-top: 25px;
-
     text-align: left;
-
 }
-
 
 
 /* =========================
@@ -379,22 +241,13 @@ body {
 ========================= */
 
 .dashboard-page {
-
     background-image:
-        linear-gradient(
-            rgba(10,15,35,0.55),
-            rgba(10,15,35,0.65)
-        ),
+        linear-gradient(rgba(10,15,35,0.55), rgba(10,15,35,0.65)),
         url('/static/images/dashboard.jpeg');
-
     background-size: cover;
-
     background-position: center;
-
     min-height: 100vh;
-
 }
-
 
 
 /* =========================
@@ -402,102 +255,105 @@ body {
 ========================= */
 
 .navbar {
-
     text-align: center;
-
     padding: 25px;
-
     color: white;
-
 }
-
-
 
 .navbar h2 {
-
     margin: 0;
-
     font-size: 38px;
-
     font-family: 'Orbitron', sans-serif;
-
-    letter-spacing: 2px;
-
 }
-
-
 
 .navbar p {
-
     margin-top: 10px;
-
     font-size: 18px;
-
 }
 
 
-
 /* =========================
-   BUTTON GRID
+   MAIN CONTAINER FIX (IMPORTANT)
 ========================= */
 
-.button-grid {
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-
-    gap: 18px;
-
-    margin-top: 50px;
-
+.expense-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 30px;
 }
 
 
-
 /* =========================
-   DASHBOARD BUTTONS
+   CARDS (IMPORTANT FIX)
 ========================= */
 
-.dash-btn {
-
-    width: 280px;
-
-    padding: 18px;
-
-    text-align: center;
-
-    text-decoration: none;
-
+.expense-card {
+    background: rgba(255,255,255,0.92);
+    padding: 20px;
     border-radius: 20px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.25);
+}
 
-    background: rgba(29, 58, 111, 0.92);
 
+/* =========================
+   INPUTS
+========================= */
+
+.expense-input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.main-btn {
+    margin-top: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #1d3a6f;
     color: white;
-
-    font-size: 18px;
-
-    font-weight: bold;
-
+    cursor: pointer;
     transition: 0.3s;
-
-    box-shadow:
-        0px 8px 18px rgba(0,0,0,0.3);
-
 }
 
-
-
-.dash-btn:hover {
-
+.main-btn:hover {
     background: #29539b;
-
-    transform: translateY(-5px) scale(1.03);
-
+    transform: scale(1.05);
 }
 
+
+/* =========================
+   TABLE
+========================= */
+
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
+}
+
+
+/* =========================
+   HELP BOX
+========================= */
+
+.help-box {
+    margin-top: 10px;
+}
 
 
 /* =========================
@@ -505,103 +361,26 @@ body {
 ========================= */
 
 @keyframes giantFPop {
-
-    0% {
-
-        opacity: 0;
-
-        transform: scale(0.2);
-
-    }
-
-    60% {
-
-        opacity: 1;
-
-        transform: scale(1.08);
-
-    }
-
-    100% {
-
-        opacity: 1;
-
-        transform: scale(1);
-
-    }
-
+    0% { opacity: 0; transform: scale(0.2); }
+    60% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
 }
-
-
 
 @keyframes smoothPop {
-
-    0% {
-
-        opacity: 0;
-
-        transform: scale(0.7);
-
-    }
-
-    60% {
-
-        opacity: 1;
-
-        transform: scale(1.08);
-
-    }
-
-    100% {
-
-        opacity: 1;
-
-        transform: scale(1);
-
-    }
-
+    0% { opacity: 0; transform: scale(0.7); }
+    60% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
 }
-
-
 
 @keyframes fadeIn {
-
-    from {
-
-        opacity: 0;
-
-    }
-
-    to {
-
-        opacity: 1;
-
-    }
-
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
-
-
 
 @keyframes fadeUp {
-
-    from {
-
-        opacity: 0;
-
-        transform: translateY(25px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform: translateY(0px);
-
-    }
-
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-
 
 
 /* =========================
@@ -610,38 +389,14 @@ body {
 
 @media (max-width: 768px) {
 
-    .big-f {
+    .big-f { font-size: 300px; }
 
-        font-size: 300px;
+    .netflix-title { font-size: 45px; }
 
-    }
+    .subtitle { font-size: 18px; }
 
-    .netflix-title {
+    .start-btn { font-size: 16px; padding: 15px 30px; }
 
-        font-size: 45px;
-
-        letter-spacing: 3px;
-
-    }
-
-    .subtitle {
-
-        font-size: 18px;
-
-    }
-
-    .start-btn {
-
-        font-size: 16px;
-
-        padding: 15px 30px;
-
-    }
-
-    .credits {
-
-        font-size: 14px;
-
-    }
+    .credits { font-size: 14px; }
 
 }

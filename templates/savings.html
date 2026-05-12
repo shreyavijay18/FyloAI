@@ -10,21 +10,96 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
+    <style>
+
+        body.dashboard-page {
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .navbar p {
+            margin-top: 5px;
+            font-size: 16px;
+        }
+
+        .expense-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .expense-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .expense-input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .main-btn {
+            background: #1d3a6f;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            margin-top: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background: #29539b;
+            transform: scale(1.03);
+        }
+
+        .goal-card {
+            background: #f3f6ff;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 12px;
+        }
+
+        progress {
+            width: 100%;
+            height: 18px;
+        }
+
+    </style>
+
 </head>
 
 <body class="dashboard-page">
 
+    <!-- NAVBAR -->
     <div class="navbar">
 
         <h2>💰 Family Savings Goals</h2>
-
-        <p>Create and track your savings goals</p>
+        <p>Track and grow your family savings</p>
 
     </div>
 
+    <!-- MAIN -->
     <div class="expense-container">
 
-        <!-- CREATE GOAL -->
+        <!-- ADD GOAL -->
         <div class="expense-card">
 
             <h3>➕ Add Savings Goal</h3>
@@ -48,7 +123,7 @@
 
             <div id="savingsGoals">
 
-                <p style="text-align:center; opacity:0.7;">
+                <p style="opacity:0.6; text-align:center;">
                     No savings goals yet
                 </p>
 
@@ -58,43 +133,45 @@
 
     </div>
 
+    <!-- SCRIPT -->
     <script>
 
         function addSavingsGoal() {
 
-            const name = document.getElementById("goalName").value;
-            const amount = document.getElementById("goalAmount").value;
-            const saved = document.getElementById("currentSavings").value;
+            const name = document.getElementById("goalName").value.trim();
+            const amount = parseFloat(document.getElementById("goalAmount").value);
+            const saved = parseFloat(document.getElementById("currentSavings").value);
 
-            if (name === "" || amount === "" || saved === "") {
-                alert("Fill all fields");
+            if (!name || isNaN(amount) || isNaN(saved)) {
+                alert("Please fill all fields correctly");
                 return;
             }
 
-            const percent = Math.floor((saved / amount) * 100);
+            const percent = Math.min(100, Math.floor((saved / amount) * 100));
 
             const box = document.getElementById("savingsGoals");
 
-            box.innerHTML = "";
+            // remove placeholder text
+            if (box.innerHTML.includes("No savings goals")) {
+                box.innerHTML = "";
+            }
 
-            box.innerHTML = `
-                <div class="goal-card">
+            const goal = document.createElement("div");
+            goal.className = "goal-card";
 
-                    <h3>💡 ${name}</h3>
-
-                    <p>Goal: $${amount}</p>
-
-                    <progress value="${percent}" max="100"></progress>
-
-                    <p>${percent}% Completed</p>
-
-                </div>
+            goal.innerHTML = `
+                <h3>💡 ${name}</h3>
+                <p>Goal: $${amount}</p>
+                <p>Saved: $${saved}</p>
+                <progress value="${percent}" max="100"></progress>
+                <p>${percent}% Completed</p>
             `;
+
+            box.appendChild(goal);
 
             document.getElementById("goalName").value = "";
             document.getElementById("goalAmount").value = "";
             document.getElementById("currentSavings").value = "";
-
         }
 
     </script>

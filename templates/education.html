@@ -10,288 +10,176 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
+    <style>
+
+        body.dashboard-page {
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .navbar p {
+            margin-top: 5px;
+            font-size: 16px;
+        }
+
+        .expense-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .expense-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .expense-card h3 {
+            margin-top: 0;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .topic-card {
+            background: #f3f6ff;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .expense-input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .main-btn {
+            background: #1d3a6f;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            margin-top: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background: #29539b;
+            transform: scale(1.03);
+        }
+
+        .help-box {
+            margin-top: 10px;
+        }
+
+    </style>
+
 </head>
 
 <body class="dashboard-page">
 
+    <!-- NAVBAR -->
     <div class="navbar">
-
         <h2>🤖 Financial Education</h2>
-
         <p>Learn smart money habits with AI</p>
-
     </div>
 
+    <!-- MAIN GRID -->
     <div class="expense-container">
 
         <!-- INTRO -->
-
         <div class="expense-card">
-
             <h3>Learning Finance</h3>
-
             <p>
-                Improve money skills like budgeting,
-                saving, and avoiding scams using AI help.
+                Improve money skills like budgeting, saving, and avoiding scams using AI help.
             </p>
-
         </div>
 
         <!-- TOPICS -->
-
         <div class="expense-card">
-
             <h3>Topics</h3>
 
             <div class="topics-grid">
-
                 <div class="topic-card">
                     <h4>Budgeting</h4>
-                    <p>Manage monthly spending.</p>
+                    <p>Manage spending</p>
                 </div>
 
                 <div class="topic-card">
                     <h4>Savings</h4>
-                    <p>Save money for the future.</p>
+                    <p>Save money wisely</p>
                 </div>
 
                 <div class="topic-card">
                     <h4>Needs vs Wants</h4>
-                    <p>Spend smarter decisions.</p>
+                    <p>Spend smartly</p>
                 </div>
 
                 <div class="topic-card">
                     <h4>Online Safety</h4>
-                    <p>Avoid scams and fraud.</p>
+                    <p>Avoid scams</p>
                 </div>
-
             </div>
-
         </div>
 
         <!-- AI CHAT -->
-
         <div class="expense-card">
 
             <h3>Ask AI Teacher</h3>
 
-            <input
-                type="text"
-                id="userInput"
-                class="expense-input"
-                placeholder="Ask a question..."
-            >
+            <input type="text" id="userInput" class="expense-input" placeholder="Ask a question...">
 
-            <div class="button-group">
+            <button onclick="startListening()" class="main-btn">🎤 Speak</button>
+            <button onclick="sendMessage()" class="main-btn">Ask AI</button>
 
-                <button onclick="startListening()" class="main-btn">
-                    🎤 Speak
-                </button>
-
-                <button onclick="sendMessage()" class="main-btn">
-                    Ask AI
-                </button>
-
-            </div>
-
-            <div id="response">
+            <div id="response" style="margin-top:10px;">
                 <p>AI answers will appear here.</p>
             </div>
 
         </div>
 
         <!-- QUICK HELP -->
-
         <div class="expense-card">
 
             <h3>Quick Help</h3>
 
-            <!-- SAVINGS -->
-
-            <button
-                class="main-btn"
-                onclick="showHelp('savings')"
-            >
-                💰 Savings
-            </button>
-
+            <button class="main-btn" onclick="showHelp('savings')">💰 Savings</button>
             <div id="savingsBox" class="help-box"></div>
 
-            <!-- BUDGETING -->
-
-            <button
-                class="main-btn"
-                onclick="showHelp('budgeting')"
-            >
-                📊 Budgeting
-            </button>
-
+            <button class="main-btn" onclick="showHelp('budgeting')">📊 Budgeting</button>
             <div id="budgetingBox" class="help-box"></div>
 
-            <!-- SCAMS -->
-
-            <button
-                class="main-btn"
-                onclick="showHelp('scams')"
-            >
-                🚨 Scams
-            </button>
-
+            <button class="main-btn" onclick="showHelp('scams')">🚨 Scams</button>
             <div id="scamsBox" class="help-box"></div>
 
-            <!-- FINANCE TIPS -->
-
-            <button
-                class="main-btn"
-                onclick="showHelp('tips')"
-            >
-                💡 Finance Tips
-            </button>
-
+            <button class="main-btn" onclick="showHelp('tips')">💡 Tips</button>
             <div id="tipsBox" class="help-box"></div>
 
         </div>
 
     </div>
 
+    <!-- SCRIPT -->
     <script src="{{ url_for('static', filename='script.js') }}"></script>
-
-    <script>
-
-        function quickAsk(q) {
-            document.getElementById("userInput").value = q;
-            sendMessage();
-        }
-
-        function showHelp(topic) {
-
-            // CLEAR OLD TEXT
-
-            document.getElementById("savingsBox").innerHTML = "";
-            document.getElementById("budgetingBox").innerHTML = "";
-            document.getElementById("scamsBox").innerHTML = "";
-            document.getElementById("tipsBox").innerHTML = "";
-
-            // SAVINGS
-
-            if (topic === "savings") {
-
-                document.getElementById("savingsBox").innerHTML = `
-                    <div style="margin-top:15px; padding:15px; background:#f0f4ff; border-radius:15px;">
-
-                        <h3>💰 Savings</h3>
-
-                        <p>
-                        Savings means keeping money aside for future use instead of spending it immediately.
-                        </p>
-
-                        <h4>Benefits:</h4>
-
-                        <ul>
-                            <li>Helps during emergencies</li>
-                            <li>Useful for future goals like education or travel</li>
-                            <li>Reduces financial stress</li>
-                        </ul>
-
-                    </div>
-                `;
-            }
-
-            // BUDGETING
-
-            else if (topic === "budgeting") {
-
-                document.getElementById("budgetingBox").innerHTML = `
-                    <div style="margin-top:15px; padding:15px; background:#f0f4ff; border-radius:15px;">
-
-                        <h3>📊 Budgeting</h3>
-
-                        <p>
-                        Budgeting means planning how to spend and save your money wisely.
-                        </p>
-
-                        <h4>Benefits:</h4>
-
-                        <ul>
-                            <li>Prevents overspending</li>
-                            <li>Helps track expenses</li>
-                            <li>Makes saving easier</li>
-                        </ul>
-
-                    </div>
-                `;
-            }
-
-            // SCAMS
-
-            else if (topic === "scams") {
-
-                document.getElementById("scamsBox").innerHTML = `
-                    <div style="margin-top:15px; padding:15px; background:#f0f4ff; border-radius:15px;">
-
-                        <h3>🚨 Scams</h3>
-
-                        <p>
-                        Scams are tricks used by people to steal money or personal information.
-                        </p>
-
-                        <h4>Examples:</h4>
-
-                        <ul>
-                            <li>Fake calls asking for bank details</li>
-                            <li>Fraud websites</li>
-                            <li>Fake investment offers</li>
-                        </ul>
-
-                        <h4>How to stay safe:</h4>
-
-                        <ul>
-                            <li>Never share passwords or OTPs</li>
-                            <li>Check website authenticity</li>
-                            <li>Avoid suspicious links</li>
-                        </ul>
-
-                    </div>
-                `;
-            }
-
-            // FINANCE TIPS
-
-            else if (topic === "tips") {
-
-                document.getElementById("tipsBox").innerHTML = `
-                    <div style="margin-top:15px; padding:15px; background:#f0f4ff; border-radius:15px;">
-
-                        <h3>💡 Finance Tips</h3>
-
-                        <p>
-                        Finance tips are smart suggestions to manage money better.
-                        </p>
-
-                        <h4>Examples:</h4>
-
-                        <ul>
-                            <li>Save a small amount every month</li>
-                            <li>Avoid unnecessary shopping</li>
-                            <li>Track daily expenses</li>
-                            <li>Compare prices before buying</li>
-                        </ul>
-
-                        <h4>Benefits:</h4>
-
-                        <ul>
-                            <li>Better money control</li>
-                            <li>More savings</li>
-                            <li>Less financial stress</li>
-                        </ul>
-
-                    </div>
-                `;
-            }
-
-        }
-
-    </script>
 
 </body>
 

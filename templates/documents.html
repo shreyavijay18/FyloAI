@@ -10,20 +10,101 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
+    <style>
+
+        body.dashboard-page {
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .navbar p {
+            margin-top: 5px;
+            font-size: 16px;
+        }
+
+        .expense-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .expense-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .expense-input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .main-btn {
+            background: #1d3a6f;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            margin-top: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background: #29539b;
+            transform: scale(1.03);
+        }
+
+        .doc-card {
+            background: #f3f6ff;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .doc-card:hover {
+            transform: scale(1.02);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+    </style>
+
 </head>
 
 <body class="dashboard-page">
 
+    <!-- NAVBAR -->
     <div class="navbar">
 
         <h2>📁 Family Documents</h2>
-
-        <p>Upload and open your files</p>
+        <p>Upload and manage your important files</p>
 
     </div>
 
+    <!-- MAIN -->
     <div class="expense-container">
 
+        <!-- UPLOAD -->
         <div class="expense-card">
 
             <h3>📤 Upload Document</h3>
@@ -36,13 +117,14 @@
 
         </div>
 
+        <!-- LIST -->
         <div class="expense-card">
 
-            <h3>🗂 Documents</h3>
+            <h3>🗂 Your Documents</h3>
 
             <div id="documentsList">
 
-                <p style="text-align:center; opacity:0.7;">
+                <p style="text-align:center; opacity:0.6;">
                     No documents uploaded yet
                 </p>
 
@@ -52,36 +134,44 @@
 
     </div>
 
+    <!-- SCRIPT -->
     <script>
 
         function uploadDocument() {
 
-            const fileInput = document.getElementById("documentFile");
+            const input = document.getElementById("documentFile");
+            const list = document.getElementById("documentsList");
 
-            if (fileInput.files.length === 0) {
+            if (!input.files.length) {
                 alert("Select a file first");
                 return;
             }
 
-            const file = fileInput.files[0];
-            const fileName = file.name;
+            const file = input.files[0];
+
             const fileURL = URL.createObjectURL(file);
 
-            const list = document.getElementById("documentsList");
+            const fileName = file.name;
 
-            list.innerHTML = "";
+            // remove placeholder text once
+            if (list.innerHTML.includes("No documents")) {
+                list.innerHTML = "";
+            }
 
-            list.innerHTML = `
-                <a href="${fileURL}" target="_blank" style="text-decoration:none;">
-                    <div class="goal-card">
-                        <h3>📄 ${fileName}</h3>
-                        <p>Click to open</p>
-                    </div>
-                </a>
+            const doc = document.createElement("a");
+            doc.href = fileURL;
+            doc.target = "_blank";
+
+            doc.innerHTML = `
+                <div class="doc-card">
+                    <h3>📄 ${fileName}</h3>
+                    <p>Click to open</p>
+                </div>
             `;
 
-            fileInput.value = "";
+            list.appendChild(doc);
 
+            input.value = "";
         }
 
     </script>
